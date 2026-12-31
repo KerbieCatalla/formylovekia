@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>A little something for you</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<main id="stage">
+ <img class="full" src="assets/scene.jpg" alt="Us watching fireworks beside our XRM">
+ <canvas id="live" class="full" width="1344" height="756"></canvas>
+ <canvas id="sky" width="1344" height="756"></canvas>
+ <div id="lamp"></div>
+ <svg class="full" viewBox="0 0 1344 756" aria-hidden="true"><defs>
+<radialGradient id="r" cx=".35" cy=".25" r=".8"><stop stop-color="#e0444d"/><stop offset=".45" stop-color="#8f111b"/><stop offset="1" stop-color="#1c0408"/></radialGradient>
+<linearGradient id="v" x2="1" y2="1"><stop stop-color="#59606f"/><stop offset=".4" stop-color="#11141c"/><stop offset="1" stop-color="#3a2a22"/></linearGradient></defs>
+<image id="swing" href="assets/swing.png" x="150" y="100" width="170" height="350"/>
+<text x="822" y="270" text-anchor="middle" font-family="Dancing Script,cursive" font-size="40" fill="#ffd9d0" style="filter:drop-shadow(0 0 6px #ff7f8f)">Happy Monthsary, Lovelove &lt;3</text>
+</svg>
+ <button id="open" aria-label="Open the envelope"></button>
+</main>
+<section id="letterView" hidden>
+ <button class="pill back">← Back</button>
+ <svg id="env" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M20 170L200 15 380 170Z" fill="#e9d8b4" stroke="#c9b38a"/><rect x="20" y="170" width="360" height="240" fill="#dcc89f"/><path d="M20 170L200 310 20 410ZM380 170L200 310 380 410Z" fill="#efdfbd"/><path d="M20 410L200 280 380 410Z" fill="#f4e7ca" stroke="#cdb78d"/><circle cx="200" cy="300" r="30" fill="#96141c"/><path d="M200 316C170 298 185 275 200 291C215 275 230 298 200 316Z" fill="#d0343d"/></svg>
+ <div class="papers">
+  <article class="paper" id="letter"></article>
+  <article class="paper" id="memories"><h2>Our Memories</h2><figure><img id="photo" alt="" hidden><div id="holder">📷<br>Photo goes here</div><figcaption id="cap"></figcaption></figure>
+   <div id="thumbs"></div><div class="nav"><button id="prev" aria-label="Previous photo">‹</button><span id="count"></span><button id="next" aria-label="Next photo">›</button></div></article>
+  <article class="paper" id="wishes"></article>
+ </div>
+ <div id="song"></div>
+</section>
+<button id="sound" class="pill" aria-label="Sound on or off">♫</button>
+<div id="start"><button class="pill" id="begin">Tap to begin 💌</button><p class="rotate">Turn your phone sideways for the best view</p></div>
+<audio id="music" loop></audio>
+<script src="config.js"></script><script src="script.js"></script></body></html>
