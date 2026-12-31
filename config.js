@@ -1,4 +1,3 @@
-// Edit this file only: your words, photos and music.
 const CONFIG = {
   title: "To my favorite person Lovelove,",
   letter: [
@@ -20,6 +19,5 @@ const CONFIG = {
     { src: "assets/photos/5.jpg", caption: "Night glow with my love" }
   ],
   music: "assets/music.mp3",
-  // "Alice" by GDEE. Set the chorus time in seconds (end: 0 plays to the end)
   tiktok: { id: "", start: 0, end: 0 }
 };

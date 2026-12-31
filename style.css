@@ -36,7 +36,6 @@ nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}nav .pill{font-si
 #start{position:fixed;inset:0;z-index:9;background:#0d0a14dd;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:22px}
 .rotate{display:none}@media(orientation:portrait){.rotate{display:block}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-
 #open{position:absolute;left:450px;top:580px;width:222px;height:80px;border:0;border-radius:14px;background:radial-gradient(#ffd9902e,transparent 70%);cursor:pointer;animation:env 2.2s ease-in-out infinite}
 @keyframes env{50%{box-shadow:0 0 34px 10px #ffc27066;background:radial-gradient(#ffd99066,transparent 70%)}}
 #swing{transform-origin:230px 100px;animation:swing 4.6s ease-in-out infinite alternate}
@@ -44,20 +43,15 @@ nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}nav .pill{font-si
 #env{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(96vw,900px);height:92%;z-index:-1;animation:rise .8s ease both}
 .papers{position:relative;isolation:isolate}
 #holder{height:min(32vh,260px);display:grid;place-content:center;text-align:center;border:2px dashed #b9a58a;background:#efe6d5}
-
 #letter{background:repeating-linear-gradient(#f8efdc 0 31px,#e6d8bd 31px 32px);background-attachment:local}
 #thumbs{display:flex;gap:6px;justify-content:center;margin-top:12px}
 #thumbs img{width:18%;aspect-ratio:1;object-fit:cover;border:3px solid #fff;box-shadow:0 2px 6px #0005;cursor:pointer}
 figure img{height:42vh;background:#efe6d5}
 #open,#open:hover{background:none;border-radius:50%;box-shadow:none}
 #open{animation:env 2.2s ease-in-out infinite}
-@keyframes env{0%,100%{background:radial-gradient(closest-side,#ffc2701f,transparent)}50%{background:radial-gradient(closest-side,#ffd99077,transparent)}}
 figcaption{padding-top:10px;line-height:1.3}
-
 #song iframe{position:fixed;right:12px;bottom:12px;width:190px;height:320px;border:0;border-radius:12px;box-shadow:0 8px 30px #000a;z-index:3}
 @media(max-width:1200px),(max-height:600px){#song iframe{width:120px;height:200px;bottom:70px;right:8px}}
-
-/* no bottom buttons: letter and photos are always both there */
 .show-letter #letter,.show-letter #memories,#letter,#memories{display:block}
 @media(orientation:landscape) and (max-height:500px){.paper{font-size:14px;padding:14px}figure{margin-top:6px}figure img{height:38vh}#thumbs{display:none}.nav button{font-size:28px}}
 @media(orientation:portrait) and (max-width:860px){.papers{flex-direction:column;align-items:center;justify-content:flex-start;overflow:auto;gap:18px}.paper{flex:none;overflow:visible}#env{display:none}}

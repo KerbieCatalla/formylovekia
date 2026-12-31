@@ -3,7 +3,6 @@ const view=$('#letterView'),music=$('#music'),sky=$('#sky').getContext('2d');
 let audio,muted=false,i=0,parts=[];
 const portrait=matchMedia('(orientation:portrait)');
 function fit(){const w=innerWidth/1344,h=innerHeight/756;
-  // landscape fills the screen; portrait keeps the whole scene visible
   const tall=portrait.matches;
   $('#stage').style.transform=`translate(-50%,-50%) rotate(${tall?90:0}deg) scale(${tall?Math.max(innerHeight/1344,innerWidth/756):Math.max(w,h)})`;}
 addEventListener('resize',fit);fit();
@@ -21,7 +20,7 @@ function noise(t,len,type,freq,vol){const n=audio.sampleRate*len|0,b=audio.creat
 function tone(t,len,from,to,vol){const o=audio.createOscillator(),g=audio.createGain(),at=audio.currentTime+t;
   o.frequency.setValueAtTime(from,at);o.frequency.exponentialRampToValueAtTime(to,at+len);
   g.gain.setValueAtTime(vol,at);g.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(g).connect(audio.destination);o.start(at);o.stop(at+len);}
-const quiet=()=>view.hidden?1:.08; // firework volume inside the envelope (0 = silent)
+const quiet=()=>view.hidden?1:.08;
 function launch(){if(audio&&!muted){tone(0,.8,500+Math.random()*300,1600,.035*quiet());noise(0,.8,'highpass',3000,.04*quiet());}}
 function boom(){if(!audio||muted)return;const v=quiet(),kind=Math.random()*3|0;
   tone(0,.5,130,35,.5*v);noise(0,1.6,'lowpass',500+kind*400,.5*v);noise(.45,1,'lowpass',300,.18*v);
@@ -38,9 +37,7 @@ const blades=rand(200,(_,k)=>({x:k<140?Math.random()*430:880+Math.random()*464,y
 const wheel=new Image();wheel.src='assets/scene.jpg';
 const track=[[893,455],[900,425],[912,422],[925,450],[938,432],[950,428],[966,455]];
 function frame(t){sky.clearRect(0,0,1344,756);
-  // turning ferris wheel
   if(wheel.complete){sky.save();sky.beginPath();sky.arc(729,418,29,0,7);sky.clip();sky.translate(729,418);sky.rotate(t/4000);sky.drawImage(wheel,-729,-418,1344,756);sky.restore();}
-  // roller coaster cars
   for(let c=0;c<4;c++){const u=((t/700-c*.16)%6+6)%6,n=u|0,f=u-n,a=track[n],b=track[n+1];
     sky.fillStyle=c?'#ffd36b':'#ff5d6c';sky.shadowColor=sky.fillStyle;sky.shadowBlur=8;sky.fillRect(a[0]+(b[0]-a[0])*f-3,a[1]+(b[1]-a[1])*f-3,6,5);}
   sky.shadowBlur=0;sky.lineCap='round';
@@ -73,7 +70,6 @@ $('.back').onclick=()=>{view.hidden=true;music.pause();};
 $('#sound').onclick=e=>{muted=!muted;e.currentTarget.classList.toggle('off',muted);
   if(muted)music.pause();else if(!view.hidden)music.play().catch(()=>{});};
 
-// gentle movement: bends the painted pixels themselves, so no cut edges or double images
 const live=$('#live').getContext('2d'),art=new Image();art.src='assets/scene.jpg';
 const fade=(v,a,b,e)=>Math.max(0,Math.min(1,(v-a)/e,(b-v)/e));
 function warp(x0,y0,x1,y1,dx){const S=4;for(let y=y0;y<y1;y+=S)for(let x=x0;x<x1;x+=S){
@@ -82,14 +78,13 @@ const g=(x,y,cx,cy,rx,ry)=>Math.exp(-(((x-cx)/rx)**2)-(((y-cy)/ry)**2));
 function move(t){if(art.complete&&art.naturalWidth){live.clearRect(0,0,1344,756);
   const lean=(1-Math.cos(t/1100))/2,sway=Math.sin(t/1400),arm=Math.sin(t/900);
   warp(408,216,652,568,(x,y)=>fade(x,408,652,24)*fade(y,216,590,22)*(
-    sway*1.8*Math.min(1,(560-y)/240)      // both of you sway, feet stay still
-    -lean*8*g(x,y,550,278,34,40)          // her head rests toward your shoulder
-    +arm*2.2*g(x,y,448,370,20,48)));      // your left arm
+    sway*1.8*Math.min(1,(560-y)/240)
+    -lean*8*g(x,y,550,278,34,40)
+    +arm*2.2*g(x,y,448,370,20,48)));
   warp(0,0,600,100,(x,y)=>Math.sin(t/900+x/70+y/40)*1.8*fade(y,-20,100,30)*fade(x,0,600,30));}
   requestAnimationFrame(move);}
 requestAnimationFrame(move);
 
-// "our song": TikTok's embed player, loaded when the envelope opens
 const T=C.tiktok;let player;
 const tell=(type,value)=>player&&player.contentWindow.postMessage({type,value,'x-tiktok-player':true},'*');
 $('#open').addEventListener('click',()=>{if(!T||!T.id)return;music.pause();music.removeAttribute('src');
@@ -101,7 +96,6 @@ addEventListener('message',e=>{if(!player||e.source!==player.contentWindow||!e.d
 $('.back').addEventListener('click',()=>{$('#song').replaceChildren();player=null;});
 $('#sound').addEventListener('click',()=>tell(muted?'mute':'unMute'));
 
-// photos change by themselves while the envelope is open, and loop
 let slide;
 const auto=()=>{clearInterval(slide);if(!view.hidden)slide=setInterval(()=>{show(i+1);
   $('#photo').animate([{opacity:0},{opacity:1}],600);},3500);};

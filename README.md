@@ -1,12 +1,26 @@
-# Deploy to GitHub Pages
-1. Unzip this file.
-2. On github.com: New repository, name it (e.g. `for-you`), Public, Create.
-3. Click "uploading an existing file", drag in everything INSIDE the folder (index.html, style.css, script.js, config.js, assets), then Commit changes.
-4. Settings > Pages > Source: Deploy from a branch > `main`, `/ (root)` > Save.
-5. Wait 1-2 minutes. Link: https://YOUR-USERNAME.github.io/for-you/
+# formylovekia
 
-## Add your own things
-- Photos: put them in `assets/photos/`, then set each `src` in `config.js`, e.g. `src: "assets/photos/1.jpg"`.
-- Music: add `assets/music.mp3`.
-- Words: edit `config.js`.
-After committing, wait a minute and refresh the page.
+A personal anniversary and New Year website.
+
+## Live website
+
+https://kerbiecatalla.github.io/formylovekia/
+
+## GitHub Pages
+
+This repository is configured for GitHub Pages.
+
+1. Open the repository's **Settings**.
+2. Select **Pages** from the sidebar.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select the `main` branch and `/(root)` folder, then save.
+5. Wait for the deployment to finish, then open the live website link above.
+
+## Personalize the website
+
+- **Words:** Edit the title, letter, wishes, and captions in `config.js`.
+- **Photos:** Place image files in `assets/photos/` and update the corresponding `src` values in `config.js`.
+- **Music:** Add the audio file at `assets/music.mp3` or update the `music` value in `config.js`.
+- **TikTok player:** Set the video ID and playback range in the `tiktok` object in `config.js`.
+
+Commit your changes and wait for GitHub Pages to redeploy.
