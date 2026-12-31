@@ -4,11 +4,13 @@ let audio,muted=false,i=0,parts=[];
 const portrait=matchMedia('(orientation:portrait)');
 function fit(){const w=innerWidth/1344,h=innerHeight/756;
   // landscape fills the screen; portrait keeps the whole scene visible
-  $('#stage').style.setProperty('--s',portrait.matches?w*1.15:Math.max(w,h));}
+  const tall=portrait.matches;
+  $('#stage').style.transform=`translate(-50%,-50%) rotate(${tall?90:0}deg) scale(${tall?Math.max(innerHeight/1344,innerWidth/756):Math.max(w,h)})`;}
 addEventListener('resize',fit);fit();
 
 function fullscreen(){const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;
-  if(f&&!document.fullscreenElement)Promise.resolve(f.call(d)).catch(()=>{});}
+  const lock=()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});
+  if(f&&!document.fullscreenElement)Promise.resolve(f.call(d)).then(lock).catch(()=>{});else lock();}
 $('#begin').onclick=()=>{fullscreen();audio=new(window.AudioContext||window.webkitAudioContext)();$('#start').hidden=true;};
 portrait.addEventListener('change',()=>{fit();if(!portrait.matches)fullscreen();});
 
